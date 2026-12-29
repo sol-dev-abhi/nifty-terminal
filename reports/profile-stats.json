@@ -1,0 +1,67 @@
+{
+  "levels": {
+    "random level (control)": [
+      80,
+      193
+    ],
+    "yesterday's POC": [
+      31,
+      68
+    ],
+    "yesterday's VAH": [
+      34,
+      70
+    ],
+    "yesterday's VAL": [
+      21,
+      55
+    ]
+  },
+  "open": {
+    "above": {
+      "above": 31,
+      "below": 5,
+      "inside": 9,
+      "n": 45
+    },
+    "below": {
+      "above": 5,
+      "below": 19,
+      "inside": 4,
+      "n": 28
+    },
+    "inside": {
+      "above": 33,
+      "below": 18,
+      "inside": 12,
+      "n": 63
+    }
+  },
+  "opt": {
+    "other side|below VAL": {
+      "avg": -2.399631659963068,
+      "n": 98,
+      "up": 52
+    },
+    "other side|inside value": {
+      "avg": -2.6844856046263765,
+      "n": 491,
+      "up": 208
+    },
+    "trend side|above VAH": {
+      "avg": -3.9809821362997466,
+      "n": 94,
+      "up": 33
+    },
+    "trend side|inside value": {
+      "avg": 2.020149949555824,
+      "n": 495,
+      "up": 244
+    }
+  },
+  "pairs": 136,
+  "r80": [
+    10,
+    30
+  ]
+}

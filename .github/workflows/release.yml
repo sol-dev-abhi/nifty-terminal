@@ -1,0 +1,68 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: macos-latest, target: aarch64-apple-darwin, name: macos-arm64 }
+          - { os: macos-latest, target: x86_64-apple-darwin, name: macos-x86_64 }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, name: linux-x86_64 }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, name: windows-x86_64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+      - run: rustup target add ${{ matrix.target }}
+      - if: matrix.name != 'macos-x86_64'
+        run: cargo test --release --locked --target ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Pack
+        shell: bash
+        run: |
+          d=nifty-terminal-${{ matrix.name }}
+          mkdir -p "$d"
+          cp README.md LICENSE .env.example "$d"/
+          cp -r docs "$d"/docs
+          rm -rf "$d"/docs/video
+          mkdir -p "$d"/skill
+          cp .claude/skills/nifty-terminal/SKILL.md "$d"/skill/
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp target/${{ matrix.target }}/release/nifty-terminal.exe "$d"/
+            7z a "$d.zip" "$d"
+          else
+            cp target/${{ matrix.target }}/release/nifty-terminal "$d"/
+            tar -czf "$d.tar.gz" "$d"
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: nifty-terminal-${{ matrix.name }}.*
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          sha256sum nifty-terminal-* > SHA256SUMS.txt
+          awk -v v="## ${TAG#v}" '$0==v{p=1;next} /^## /{p=0} p' ../CHANGELOG.md > ../notes.md
+          printf '\nWhich file, and how to start it: [Install](https://github.com/%s/blob/main/docs/INSTALL.md). Educational only, not investment advice.\n' "$GITHUB_REPOSITORY" >> ../notes.md
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes-file ../notes.md
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber nifty-terminal-* SHA256SUMS.txt

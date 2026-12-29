@@ -1,0 +1,28 @@
+[package]
+name = "nifty-terminal"
+version = "0.1.0"
+edition = "2021"
+description = "Live option chain, OI, VWAP and order book terminal for NIFTY, BANKNIFTY and SENSEX, with a demo market, replays and a read-only MCP server"
+license = "MIT"
+repository = "https://github.com/sol-dev-abhi/nifty-terminal"
+readme = "README.md"
+exclude = ["docs/video", "docs/images"]
+
+[dependencies]
+anyhow = "1"                                   # easy error handling (`?` everywhere)
+chrono = "0.4"                                 # today's date, to pick the nearest expiry
+csv = "1"                                      # Kite's instrument list is a CSV file
+zip = { version = "2", default-features = false, features = ["deflate"] }   # read Console .xlsx reports
+dotenvy = "0.15"                               # reads KITE_API_KEY etc. from .env
+futures-util = "0.3"                           # .next() / .send() on the WebSocket
+hex = "0.4"                                    # login checksum
+rand = "0.8"                                   # demo mode fake market
+ratatui = "0.29"                               # the terminal UI (re-exports crossterm)
+reqwest = { version = "0.12", features = ["json", "gzip"] }  # Kite REST calls
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"                                  # login checksum
+tokio = { version = "1", features = ["full"] } # async runtime
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }  # Kite live WebSocket
+eframe = "0.31"                                # native GUI window (`nifty-terminal gui`)
+egui_plot = "0.31"                             # charts in the GUI

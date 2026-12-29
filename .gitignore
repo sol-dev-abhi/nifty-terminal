@@ -1,0 +1,26 @@
+/target
+# secrets: never commit these
+.env
+.env.*
+!.env.example
+.kite_token
+# your own data (made by the app)
+/replays
+/history
+/recordings
+/journal
+/reviews
+/snapshots
+/backtests
+/bot
+/bot-paper
+/bot-replay
+/levels*.json
+/playbook*.json
+/iv_history*.json
+/style.json
+/reports/*.md
+/reports/*.txt
+/reports/*.tsv
+.DS_Store
+__pycache__/

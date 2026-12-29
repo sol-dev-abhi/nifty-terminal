@@ -1,0 +1,80 @@
+{
+  "banknifty": {
+    "afternoon_pct": 0.31234737410450064,
+    "daily_n": 497,
+    "gap_down": [
+      135,
+      70,
+      65
+    ],
+    "gap_up": [
+      139,
+      71,
+      69
+    ],
+    "hi_london": 13,
+    "hour_n": 44,
+    "hour_same": 25,
+    "lo_london": 9,
+    "morning_pct": 0.6956715312530025,
+    "n": 44,
+    "n_big": 30,
+    "post_wider": 24,
+    "range_post": 0.3032633336382614,
+    "range_pre": 0.3143834218263939,
+    "same": 25,
+    "same_big": 16
+  },
+  "nifty": {
+    "afternoon_pct": 0.299402694966793,
+    "daily_n": 497,
+    "gap_down": [
+      119,
+      63,
+      44
+    ],
+    "gap_up": [
+      150,
+      77,
+      66
+    ],
+    "hi_london": 23,
+    "hour_n": 65,
+    "hour_same": 33,
+    "lo_london": 24,
+    "morning_pct": 0.5084554319914464,
+    "n": 65,
+    "n_big": 33,
+    "post_wider": 31,
+    "range_post": 0.2335210269168755,
+    "range_pre": 0.2339668817671027,
+    "same": 40,
+    "same_big": 23
+  },
+  "sensex": {
+    "afternoon_pct": 0.2970688529822317,
+    "daily_n": 497,
+    "gap_down": [
+      111,
+      57,
+      44
+    ],
+    "gap_up": [
+      149,
+      71,
+      68
+    ],
+    "hi_london": 14,
+    "hour_n": 44,
+    "hour_same": 21,
+    "lo_london": 13,
+    "morning_pct": 0.5722881114852215,
+    "n": 44,
+    "n_big": 26,
+    "post_wider": 23,
+    "range_post": 0.23824626744401645,
+    "range_pre": 0.24779566941229003,
+    "same": 23,
+    "same_big": 14
+  }
+}

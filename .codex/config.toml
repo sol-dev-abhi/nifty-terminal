@@ -1,0 +1,5 @@
+# Used by the ChatGPT desktop app, the Codex CLI and the Codex IDE extension when you trust this folder.
+[mcp_servers.nifty-terminal]
+command = "cargo"
+args = ["run", "--release", "--quiet", "--", "mcp", "demo"]
+startup_timeout_sec = 600 # the first start compiles the app
