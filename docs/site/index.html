@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nifty-terminal: how to use it</title>
+<meta name="description" content="Videos for nifty-terminal, a free open-source terminal for NIFTY, BANKNIFTY and SENSEX options.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1117; color: #d0d4dc; font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { color: #f0c850; font-size: 1.9rem; margin: 0 0 .25rem; }
+  h2 { margin: 2.5rem 0 .75rem; font-size: 1.25rem; }
+  a { color: #7cb7ff; }
+  video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid #2a313c; border-radius: 6px; display: block; }
+  ol { list-style: none; margin: 1rem 0 0; padding: 0; columns: 18rem 2; }
+  button { all: unset; cursor: pointer; padding: .3rem 0; display: block; }
+  button:hover, button:focus-visible { color: #f0c850; text-decoration: underline; }
+  time { display: inline-block; min-width: 3.2rem; color: #8b93a1; font-variant-numeric: tabular-nums; }
+  footer { margin-top: 3rem; border-top: 1px solid #2a313c; padding-top: 1rem; color: #9aa2af; font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>nifty-terminal</h1>
+  <p>A free, open-source terminal for NIFTY, BANKNIFTY and SENSEX options.
+     <a href="https://github.com/sol-dev-abhi/nifty-terminal">Code, downloads and setup on GitHub</a></p>
+
+  <h2>How to use it: the full tour (19 minutes)</h2>
+  <video id="tour" controls preload="metadata" playsinline poster="tour.jpg" src="nifty-terminal-tour.mp4"></video>
+  <ol aria-label="Chapters">
+      <li><button type="button" data-t="0"><time>0:00</time> What you will learn</button></li>
+      <li><button type="button" data-t="34"><time>0:34</time> The five areas of the screen</button></li>
+      <li><button type="button" data-t="106"><time>1:46</time> The option chain</button></li>
+      <li><button type="button" data-t="150"><time>2:30</time> Open interest</button></li>
+      <li><button type="button" data-t="276"><time>4:36</time> PCR, max pain and walls</button></li>
+      <li><button type="button" data-t="314"><time>5:14</time> OI zones</button></li>
+      <li><button type="button" data-t="405"><time>6:45</time> Price and open interest together</button></li>
+      <li><button type="button" data-t="634"><time>10:34</time> Greeks and time decay</button></li>
+      <li><button type="button" data-t="708"><time>11:48</time> Order book, ladder and liquidity</button></li>
+      <li><button type="button" data-t="797"><time>13:17</time> Futures flow</button></li>
+      <li><button type="button" data-t="921"><time>15:21</time> Is this level real?</button></li>
+      <li><button type="button" data-t="954"><time>15:54</time> Signals</button></li>
+      <li><button type="button" data-t="1013"><time>16:53</time> Autobot Optimus, on paper</button></li>
+      <li><button type="button" data-t="1123"><time>18:43</time> How to practise</button></li>
+  </ol>
+
+  <h2>One-minute overview</h2>
+  <video controls preload="metadata" playsinline poster="overview.jpg" src="nifty-terminal-1min.mp4"></video>
+
+  <footer>Educational only, not investment advice. The videos show replayed past days with paper trades; any result is one past day,
+    not a promise. The app has changed a little since they were made: real orders are off by default, and the bot is paper only.
+    Not affiliated with Zerodha, NSE or BSE.</footer>
+</main>
+<script>
+  const v = document.getElementById("tour");
+  document.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => {
+    v.currentTime = +b.dataset.t; v.play(); v.scrollIntoView({ block: "center" });
+  }));
+</script>
+</body>
+</html>

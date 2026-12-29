@@ -1,0 +1,30 @@
+name: Video page
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [docs/site/**, docs/video/**, .github/workflows/pages.yml]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the page and both videos together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp docs/video/*.mp4 docs/site/
+          gh release download v0.1.0 -p nifty-terminal-tour.mp4 -D docs/site # too big for git
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/site
+      - id: page
+        uses: actions/deploy-pages@v5

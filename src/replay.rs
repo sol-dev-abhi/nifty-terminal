@@ -216,25 +216,27 @@ fn round_tick(x: f64) -> f64 {
 }
 
 /// Where the day files live.
+const HOW: &str = "Save days first: `nifty-terminal login`, then `nifty-terminal fetch 20` (add banknifty or sensex for those). No Kite account? Use `nifty-terminal demo`";
+
 pub fn day_path(date: Option<&str>) -> Result<String> {
     let ix = crate::idx().name.to_lowercase();
     if let Some(d) = date {
         return Ok(format!("replays/{ix}-{d}.json"));
     }
     let mut files: Vec<String> = std::fs::read_dir("replays")
-        .map_err(|_| anyhow!("no replays/ folder yet"))?
+        .map_err(|_| anyhow!("no saved days yet. {HOW}"))?
         .filter_map(|e| e.ok()?.file_name().into_string().ok())
         .filter(|f| f.starts_with(&format!("{ix}-")) && f.ends_with(".json"))
         .collect();
     files.sort();
-    files.last().map(|f| format!("replays/{f}")).ok_or_else(|| anyhow!("no saved {ix} day in replays/"))
+    files.last().map(|f| format!("replays/{f}")).ok_or_else(|| anyhow!("no saved {ix} day yet. {HOW}"))
 }
 
 /// `replay [YYYY-MM-DD] [HH:MM] [xSPEED]` → a ready Slot on the replayed day.
 pub fn build(args: &[String]) -> Result<crate::Slot> {
     let date = args.iter().find(|a| a.len() == 10 && a.as_bytes()[4] == b'-').map(|s| s.as_str());
     let path = day_path(date)?;
-    let day: Day = serde_json::from_str(&std::fs::read_to_string(&path).map_err(|e| anyhow!("{path}: {e}"))?)?;
+    let day: Day = serde_json::from_str(&std::fs::read_to_string(&path).map_err(|_| anyhow!("that day isn't saved ({path}). {HOW}"))?)?;
     let model = Model::new(day)?;
     let start = args
         .iter()

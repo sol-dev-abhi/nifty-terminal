@@ -15,10 +15,10 @@ a simulated market or replay a past day, and let ChatGPT, Claude, Cursor or Grok
 
 ## Watch it first
 
-| | |
-|---|---|
-| ▶ **[1-minute overview](docs/video/nifty-terminal-1min.mp4)** | plays on GitHub |
-| ▶ **[How to use it: the full tour, 19 minutes](https://github.com/sol-dev-abhi/nifty-terminal/releases/download/v0.1.0/nifty-terminal-tour.mp4)** | downloads (127 MB). Every panel, open interest, the order book, and how to practise |
+[![Play the full tour](docs/images/tour-play.jpg)](https://sol-dev-abhi.github.io/nifty-terminal/)
+
+▶ **[How to use it: the full tour, 19 minutes, with chapters](https://sol-dev-abhi.github.io/nifty-terminal/)**. The one-minute overview is on the same page.
+([Download the tour](https://github.com/sol-dev-abhi/nifty-terminal/releases/download/v0.1.0/nifty-terminal-tour.mp4), 127 MB)
 
 Both use a replayed day with paper trades. Any result you see in them is one past day, not a promise.
 
